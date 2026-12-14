@@ -2,7 +2,7 @@
 
 Marketing website for PropNexus Global, a property-focused performance marketing and lead-generation agency in the UAE. Custom-coded, no CMS or page builder.
 
-**Status:** step 1 of the build. Project setup, design tokens, fonts, assets, header (with Services mega menu and mobile menu), footer, WhatsApp button and the homepage hero are done. The remaining homepage sections and inner pages come next.
+**Status:** the homepage is complete: hero, branding rows, performance cards, process + stats, portfolio teaser, testimonials + client logos, contact form, node divider, FAQ, newsletter, plus header, footer and WhatsApp button. Inner pages (About, Services overview + detail, Portfolio, Blog, Careers, Contact, legal pages, cookie banner) come next, so links to them return 404 for now.
 
 ## Stack
 
@@ -32,12 +32,17 @@ npm run dev        # http://localhost:3000
 
 ## Environment variables
 
-None are needed yet. The contact form step will add, for example:
+Create `.env.local` (never commit it) or set these in Vercel:
 
-```
-CONTACT_TO_EMAIL=
-RESEND_API_KEY=        # or SMTP_* if the client prefers SMTP
-```
+| Variable | Purpose |
+|---|---|
+| `RESEND_API_KEY` | API key from resend.com, used to email form submissions |
+| `CONTACT_TO_EMAIL` | Inbox that receives contact enquiries and newsletter sign-ups |
+| `CONTACT_FROM_EMAIL` | Verified sender, e.g. `PropNexus Website <web@propnexusglobal.com>` |
+
+In development, if these are missing, submissions are logged to the terminal instead of emailed, so the forms can be tested. In production, missing variables make the form show an error (so leads are never silently dropped). To use SMTP instead of Resend, replace `sendEmail()` in `lib/mailer.ts`.
+
+The newsletter provider (Mailchimp, Brevo, etc.) is still to be chosen; see the TODO in `app/api/newsletter/route.ts`.
 
 ## Editing content
 
@@ -47,7 +52,8 @@ All copy lives in `content/`, not inside components:
 |---|---|
 | `content/site.ts` | Company name, taglines, contact details, social links, main nav, footer text |
 | `content/services.ts` | The service list. Nav mega menu, footer and service pages all read from it. Add or remove a service by adding or removing one object |
-| `content/home.ts` | Homepage copy (hero for now) |
+| `content/home.ts` | All homepage copy: hero, branding rows, performance cards, process + stats, portfolio, testimonials, contact form, newsletter |
+| `content/faqs.ts` | FAQ questions and answers (also output as FAQPage structured data) |
 
 Replace anything listed in `PLACEHOLDERS.md` with real client data.
 
@@ -64,14 +70,16 @@ Replace anything listed in `PLACEHOLDERS.md` with real client data.
 
 ```
 app/                 routes, layout, global styles
+app/api/             contact and newsletter route handlers
 components/
+  forms/             ContactForm, CountryCodeSelect, NewsletterForm
   graphics/          NodePattern
   layout/            Header, MegaMenu, MobileMenu, Footer, WhatsAppButton
-  sections/          homepage sections (Hero, ...)
-  ui/                Button, Logo, Eyebrow, SocialIcons, ServiceIcon
+  sections/          homepage sections, in page order
+  ui/                Button, Logo, Eyebrow, SectionHeading, Reveal, RevealImage, Counter, icons
 content/             editable copy and data
-lib/                 helpers (SEO / JSON-LD)
-public/assets/       logos and images
+lib/                 schemas (zod, shared by forms and API), countries, mailer, SEO helpers
+public/assets/       logos, hero image, placeholders/ (generated stand-in artwork)
 ```
 
 ## Deploying (Vercel)

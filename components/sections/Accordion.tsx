@@ -10,7 +10,7 @@ export function Accordion({ items }: { items: { q: string; a: string }[] }) {
   const base = useId();
 
   return (
-    <ul className="divide-y divide-midnight-ink/10 border-y border-midnight-ink/10">
+    <ul className="divide-y divide-white/10 border-y border-white/10">
       {items.map((item, i) => {
         const isOpen = open === i;
         const btnId = `${base}-q${i}`;
@@ -24,13 +24,11 @@ export function Accordion({ items }: { items: { q: string; a: string }[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="group flex w-full items-center justify-between gap-6 py-6 text-left"
+                className="group flex w-full items-center justify-between gap-6 py-5 text-left sm:py-6"
               >
                 <span
-                  className={`font-display text-lg font-semibold transition-colors sm:text-xl ${
-                    isOpen
-                      ? "text-signal-violet"
-                      : "text-midnight-ink group-hover:text-nexus-purple"
+                  className={`text-base font-medium transition-colors sm:text-lg ${
+                    isOpen ? "text-violet-glow" : "text-white/80 group-hover:text-white"
                   }`}
                 >
                   {item.q}
@@ -41,7 +39,7 @@ export function Accordion({ items }: { items: { q: string; a: string }[] }) {
                   className={`relative flex size-10 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 ${
                     isOpen
                       ? "border-signal-violet bg-signal-violet text-white"
-                      : "border-midnight-ink/20 text-midnight-ink group-hover:border-signal-violet"
+                      : "border-white/20 text-white group-hover:border-violet-glow"
                   }`}
                 >
                   <span className="absolute h-0.5 w-3.5 rounded bg-current" />
@@ -65,7 +63,7 @@ export function Accordion({ items }: { items: { q: string; a: string }[] }) {
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="max-w-2xl pb-7 leading-relaxed text-midnight-ink/70">{item.a}</p>
+                  <p className="max-w-3xl pb-7 leading-relaxed text-white/70">{item.a}</p>
                 </motion.div>
               )}
             </AnimatePresence>

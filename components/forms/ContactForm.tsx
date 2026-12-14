@@ -22,8 +22,8 @@ const empty: ContactInput = {
   company: "",
 };
 
-const field =
-  "w-full rounded-xl border bg-white/5 px-4 py-3.5 text-white placeholder:text-white/35 transition-colors hover:bg-white/[0.07] focus:border-violet-glow focus:bg-white/[0.08] focus:outline-none";
+// Underline-style fields (see .field-line in globals.css)
+const field = "field-line";
 
 export function ContactForm() {
   const [values, setValues] = useState<ContactInput>(empty);
@@ -105,7 +105,7 @@ export function ContactForm() {
     "aria-describedby": errors[name] ? `${name}-error` : undefined,
   });
 
-  const border = (name: string) => (errors[name] ? "border-rose-300" : "border-white/15");
+  const border = (name: string) => (errors[name] ? "border-rose-300" : "border-white/25");
 
   return (
     <div className="relative">
@@ -138,7 +138,7 @@ export function ContactForm() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             aria-describedby={serverError ? "form-error" : undefined}
-            className="grid gap-5 sm:grid-cols-2"
+            className="grid gap-x-10 gap-y-7 sm:grid-cols-2"
           >
             <div>
               <Label htmlFor="firstName">First name</Label>
@@ -172,9 +172,9 @@ export function ContactForm() {
               {err("email")}
             </div>
 
-            <div className="sm:col-span-2">
+            <div>
               <Label htmlFor="phone">Phone</Label>
-              <div className="grid grid-cols-[132px_1fr] gap-3">
+              <div className="grid grid-cols-[104px_1fr] gap-3">
                 <div data-field="country">
                   <CountryCodeSelect
                     value={values.country}
@@ -199,7 +199,7 @@ export function ContactForm() {
               {err("phone")}
             </div>
 
-            <div className="sm:col-span-2">
+            <div>
               <Label htmlFor="category">I am a</Label>
               <div className="relative">
                 <select
@@ -207,7 +207,7 @@ export function ContactForm() {
                   name="category"
                   value={values.category}
                   onChange={(e) => set("category", e.target.value)}
-                  className={`${field} ${border("category")} appearance-none pr-11 ${
+                  className={`${field} ${border("category")} appearance-none pr-8 ${
                     values.category ? "" : "text-white/35"
                   }`}
                   {...a11y("category")}
@@ -223,7 +223,7 @@ export function ContactForm() {
                 </select>
                 <ChevronDown
                   aria-hidden
-                  className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-white/60"
+                  className="pointer-events-none absolute top-1/2 right-1 size-4 -translate-y-1/2 text-violet-glow"
                 />
               </div>
               {err("category")}
@@ -234,7 +234,7 @@ export function ContactForm() {
               <textarea
                 id="message"
                 name="message"
-                rows={5}
+                rows={3}
                 placeholder="Tell us about your project, timeline and goals"
                 value={values.message}
                 onChange={(e) => set("message", e.target.value)}
@@ -283,7 +283,7 @@ export function ContactForm() {
                 type="submit"
                 arrow={status !== "submitting"}
                 disabled={status === "submitting"}
-                className="self-start"
+                className="self-center sm:self-start"
               >
                 {status === "submitting" ? (
                   <span className="flex items-center gap-2">
@@ -303,7 +303,7 @@ export function ContactForm() {
 
 function Label({ htmlFor, children }: { htmlFor: string; children: React.ReactNode }) {
   return (
-    <label htmlFor={htmlFor} className="mb-2 block text-sm font-medium text-white/85">
+    <label htmlFor={htmlFor} className="block text-[13px] font-medium tracking-wide text-white/60">
       {children}
     </label>
   );

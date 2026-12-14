@@ -9,7 +9,7 @@ export function Process() {
   return (
     <section
       aria-labelledby="process-title"
-      className="on-dark relative overflow-hidden bg-deep-nexus py-24 text-white lg:py-32"
+      className="on-dark relative overflow-hidden bg-gradient-to-b from-ink-deep via-deep-nexus/70 to-ink-deep py-24 text-white lg:py-32"
     >
       <NodePattern
         inView
@@ -21,13 +21,7 @@ export function Process() {
       />
 
       <div className="container-site relative">
-        <SectionHeading
-          heading={processBlock}
-          index={3}
-          id="process-title"
-          tone="dark"
-          align="center"
-        />
+        <SectionHeading heading={processBlock} index={3} id="process-title" align="center" />
 
         {/* Steps linked by the node-line motif */}
         <div className="relative mt-16 lg:mt-20">

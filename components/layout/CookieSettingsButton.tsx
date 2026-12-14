@@ -1,6 +1,6 @@
 "use client";
 
-/** Fires an event the cookie consent banner (built in a later step) listens for. */
+/** Fires the event the cookie banner listens for, so visitors can change their choice. */
 export const OPEN_COOKIE_SETTINGS = "pn:open-cookie-settings";
 
 export function CookieSettingsButton({ label }: { label: string }) {
@@ -8,7 +8,7 @@ export function CookieSettingsButton({ label }: { label: string }) {
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))}
-      className="hover:text-white"
+      className="font-semibold text-white uppercase hover:text-violet-glow"
     >
       {label}
     </button>

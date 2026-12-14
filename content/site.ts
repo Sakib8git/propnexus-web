@@ -64,6 +64,12 @@ export const legalNav: NavItem[] = [
   { label: "Terms & Conditions", href: "/terms-and-conditions" },
 ];
 
+export const cookieBanner = {
+  title: "Cookies",
+  // PLACEHOLDER: align with the final Privacy Policy and the tools actually used.
+  text: "We use cookies to keep this site working, understand how it is used and measure our campaigns. Choose what you allow; you can change it any time under “Cookie settings” at the bottom of every page.",
+};
+
 export const footer = {
   blurb:
     "Performance-led property marketing for developers, brokerages and brokers across the UAE.",

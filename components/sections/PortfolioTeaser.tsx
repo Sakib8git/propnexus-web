@@ -8,23 +8,16 @@ import { ButtonLink } from "@/components/ui/Button";
 
 export function PortfolioTeaser() {
   return (
-    <section aria-labelledby="portfolio-title" className="bg-cloud-white py-24 lg:py-32">
+    <section aria-labelledby="portfolio-title" className="py-24 lg:py-32">
       <div className="container-site">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading heading={portfolioBlock} index={4} id="portfolio-title" />
-          <Reveal delay={0.1} className="shrink-0">
-            <ButtonLink href={portfolioBlock.cta.href} variant="outline" arrow>
-              {portfolioBlock.cta.label}
-            </ButtonLink>
-          </Reveal>
-        </div>
+        <SectionHeading heading={portfolioBlock} index={4} id="portfolio-title" />
 
         <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
           {portfolioBlock.projects.map((p, i) => (
             <Reveal as="li" key={p.title} delay={(i % 3) * 0.1}>
               <Link
                 href={portfolioBlock.cta.href}
-                className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-deep-nexus"
+                className="group glow-frame relative block aspect-[4/5] overflow-hidden rounded-2xl bg-deep-nexus"
               >
                 <Image
                   src={p.image.src}
@@ -58,6 +51,11 @@ export function PortfolioTeaser() {
             </Reveal>
           ))}
         </ul>
+        <Reveal className="mt-12 text-center">
+          <ButtonLink href={portfolioBlock.cta.href} variant="outline-light" arrow>
+            {portfolioBlock.cta.label}
+          </ButtonLink>
+        </Reveal>
       </div>
     </section>
   );

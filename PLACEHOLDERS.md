@@ -30,26 +30,38 @@ All homepage copy was written from the brand guide and needs client approval. Th
 | Hero supporting paragraph and process line | `hero.text`, `hero.highlights` | Client to approve |
 | Service one-liners (11 services) | `content/services.ts` → `short` | Service list itself still to be confirmed in the client meeting |
 | Footer blurb | `content/site.ts` → `footer.blurb` | Client to approve |
-| Mega menu card line "One partner for every stage of property growth." | `components/layout/MegaMenu.tsx` | Move to content when the Services page is built |
+| Intro paragraph and headline under the hero | `intro` | Client to approve |
+| Cookie banner text | `content/site.ts` → `cookieBanner` | Must match the final Privacy Policy and the tools actually used |
 
 ## Images
 
-All files in `public/assets/placeholders/` are generated stand-in artwork (stylised night architecture in the brand palette). Replace each with real photography or renders, same 4:3 ratio, about 1600×1200 px.
+All files in `public/assets/placeholders/` are generated stand-in artwork (stylised night scenes in the brand palette). The cinematic layout depends on strong photography, so replacing these with real photos or renders is the single biggest visual upgrade. Keep the same file names and it just works.
 
-| File | Used for |
+Service cards (full-width, shown at about 16:9; supply 1920×1080 or larger, subject in the upper/right part since copy sits bottom-left):
+
+| File | Card |
 |---|---|
-| `placeholder-branding.jpg` | Branding row: Branding |
-| `placeholder-cgi-animation.jpg` | Branding row: CGI & Animation |
-| `placeholder-out-of-home.jpg` | Branding row: Out-of-Home |
-| `placeholder-event-marketing.jpg` | Branding row: Event Marketing |
-| `placeholder-real-estate-pr.jpg` | Branding row: Real Estate PR |
-| `placeholder-project-1.jpg` … `placeholder-project-6.jpg` | Portfolio cards (shown at 4:5, centre-cropped) |
+| `placeholder-branding.jpg` | Brand Identity Development |
+| `placeholder-real-estate-pr.jpg` | Real Estate PR |
+| `placeholder-event-marketing.jpg` | Event Marketing |
+| `placeholder-cgi-animation.jpg` | CGI & Animation |
+| `placeholder-out-of-home.jpg` | Out-of-Home Advertising |
+| `placeholder-social-media.jpg` | Social Media Marketing |
+| `placeholder-performance-marketing.jpg` | Performance Marketing |
+| `placeholder-lead-generation.jpg` | Lead Generation |
+| `placeholder-paid-media.jpg` | Paid Media Advertising |
+| `placeholder-seo.jpg` | Real Estate SEO / AI SEO |
+| `placeholder-ai-marketing.jpg` | AI Marketing |
+
+Portfolio cards (4:5, supply 1200×1500): `placeholder-project-1.jpg` … `placeholder-project-6.jpg`.
+
+Tip for a consistent look: grade every photo the same way (deep navy shadows, restrained violet highlights), as the brand guide's image direction asks.
 
 Other image items:
 
 | Item | Current | Notes |
 |---|---|---|
-| Hero background | `public/assets/hero-city-night.jpg` (client supplied) | Optionally replace with a background video + this image as poster |
+| Hero background | `public/assets/hero-city-night.jpg` (client supplied) | The reference site uses a background video here. A 10–20 s muted loop of the skyline (MP4/WebM, under ~4 MB) can be added with this image as its poster |
 | Favicon / app icon | Default Next.js `app/favicon.ico` | Needs an approved icon-only PropNexus mark (brand guide p.7: don't shrink the full wordmark) |
 | Open Graph image | Uses the hero image | A 1200×630 branded OG image would be better |
 

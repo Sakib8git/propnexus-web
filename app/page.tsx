@@ -1,27 +1,25 @@
 import { Hero } from "@/components/sections/Hero";
-import { BrandingRows } from "@/components/sections/BrandingRows";
-import { PerformanceCards } from "@/components/sections/PerformanceCards";
+import { Intro } from "@/components/sections/Intro";
+import { ServiceStack } from "@/components/sections/ServiceStack";
 import { Process } from "@/components/sections/Process";
 import { PortfolioTeaser } from "@/components/sections/PortfolioTeaser";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { ContactSection } from "@/components/sections/ContactSection";
-import { NodeDivider } from "@/components/sections/NodeDivider";
 import { Faq } from "@/components/sections/Faq";
-import { Newsletter } from "@/components/sections/Newsletter";
+import { brandingBlock, performanceBlock } from "@/content/home";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <BrandingRows />
-      <PerformanceCards />
+      <Intro />
+      <ServiceStack block={brandingBlock} index={1} id="branding-title" />
+      <ServiceStack block={performanceBlock} index={2} id="performance-title" />
       <Process />
       <PortfolioTeaser />
       <Testimonials />
       <ContactSection />
-      <NodeDivider />
       <Faq />
-      <Newsletter />
     </>
   );
 }

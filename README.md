@@ -2,7 +2,7 @@
 
 Marketing website for PropNexus Global, a property-focused performance marketing and lead-generation agency in the UAE. Custom-coded, no CMS or page builder.
 
-**Status:** the homepage is complete: hero, branding rows, performance cards, process + stats, portfolio teaser, testimonials + client logos, contact form, node divider, FAQ, newsletter, plus header, footer and WhatsApp button. Inner pages (About, Services overview + detail, Portfolio, Blog, Careers, Contact, legal pages, cookie banner) come next, so links to them return 404 for now.
+**Status:** the homepage is complete, in a dark, cinematic layout modelled on the reference site's structure: full-screen hero, intro, two blocks of full-width service cards that stack on scroll, process + stats, portfolio, testimonials, contact form with a wave banner, FAQ, and a footer with newsletter sign-up. The header opens a full-screen menu; a cookie consent banner and WhatsApp button are site-wide. Inner pages (About, Services, Portfolio, Blog, Careers, Contact, legal) come next, so links to them return 404 for now.
 
 ## Stack
 
@@ -64,6 +64,7 @@ Replace anything listed in `PLACEHOLDERS.md` with real client data.
 - Logo: `components/ui/Logo.tsx`. White logo on dark/photo backgrounds, purple on light. Never stretched (width follows the 2048×453 ratio), never boxed.
 - Connected-node motif: `components/graphics/NodePattern.tsx` (decorative SVG, lines draw in, nodes pulse). Keep it away from headlines and the logo.
 - Cards: `.card-brand` gives the 14px radius and thin violet top border from the guide's Mission/Vision cards.
+- `ink-deep` (#0D0A24) is a deeper shade of Midnight Ink used as the page background for the dark layout. Note: the brand guide suggests 60% light neutrals; this homepage is intentionally dark to match the reference site, as requested.
 - Motion respects `prefers-reduced-motion`.
 
 ## Project structure
@@ -73,10 +74,10 @@ app/                 routes, layout, global styles
 app/api/             contact and newsletter route handlers
 components/
   forms/             ContactForm, CountryCodeSelect, NewsletterForm
-  graphics/          NodePattern
-  layout/            Header, MegaMenu, MobileMenu, Footer, WhatsAppButton
+  graphics/          NodePattern, WaveBanner
+  layout/            Header, SiteMenu (full-screen), Footer, CookieBanner, WhatsAppButton
   sections/          homepage sections, in page order
-  ui/                Button, Logo, Eyebrow, SectionHeading, Reveal, RevealImage, Counter, icons
+  ui/                Button, Logo, Eyebrow, SectionHeading, Reveal, Counter, icons
 content/             editable copy and data
 lib/                 schemas (zod, shared by forms and API), countries, mailer, SEO helpers
 public/assets/       logos, hero image, placeholders/ (generated stand-in artwork)

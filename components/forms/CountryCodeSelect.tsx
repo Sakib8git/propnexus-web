@@ -110,8 +110,8 @@ export function CountryCodeSelect({
             openList();
           }
         }}
-        className={`flex h-full min-h-[52px] w-full items-center gap-2 rounded-xl border bg-white/5 px-3.5 text-left text-white transition-colors hover:bg-white/10 ${
-          invalid ? "border-rose-300" : "border-white/15"
+        className={`flex h-full min-h-[49px] w-full items-center gap-2 border-0 border-b bg-transparent text-left text-white transition-colors hover:border-violet-glow ${
+          invalid ? "border-rose-300" : "border-white/25"
         }`}
       >
         <span className="rounded bg-white/10 px-1.5 py-0.5 text-[11px] font-semibold tracking-wide text-soft-lavender">
@@ -120,7 +120,7 @@ export function CountryCodeSelect({
         <span className="font-medium tabular-nums">{selected.dial}</span>
         <ChevronDown
           aria-hidden
-          className={`ml-auto size-4 text-white/60 transition-transform ${open ? "rotate-180" : ""}`}
+          className={`ml-auto size-4 text-violet-glow transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
 

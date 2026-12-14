@@ -20,6 +20,8 @@
   /* Signal Violet fails contrast on Midnight Ink (2.3:1). For violet highlight text on dark
      backgrounds use this lighter tint of it (6.5:1). Buttons keep the exact Signal Violet. */
   --color-violet-glow: #a68bfa;
+  /* Page base for the dark, cinematic layout: a deeper shade of Midnight Ink */
+  --color-ink-deep: #0d0a24;
 
   /* Typography: max two families */
   --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
@@ -76,7 +78,7 @@
   }
 
   body {
-    @apply bg-cloud-white font-sans text-midnight-ink antialiased;
+    @apply bg-ink-deep font-sans text-white antialiased;
   }
 
   h1,
@@ -87,7 +89,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-signal-violet);
+    outline: 2px solid var(--color-violet-glow);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -106,6 +108,23 @@
   /* Generous horizontal rhythm used by every section */
   .container-site {
     @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Section title: centred, uppercase, bold, highlighted phrase in violet */
+  .title-display {
+    @apply font-display text-[1.75rem] leading-[1.1] font-extrabold tracking-[-0.01em] uppercase sm:text-4xl lg:text-[2.75rem];
+  }
+
+  /* Violet glow frame used on image cards */
+  .glow-frame {
+    box-shadow:
+      0 0 0 1px rgb(166 139 250 / 0.28),
+      0 0 38px -6px rgb(91 22 232 / 0.55);
+  }
+
+  /* Underline-style form field */
+  .field-line {
+    @apply w-full border-0 border-b border-white/25 bg-transparent px-0 py-3 text-white transition-colors placeholder:text-white/45 focus:border-violet-glow focus:outline-none;
   }
 
   /* Mission/Vision card style from the guide: thin violet top border */
@@ -133,5 +152,38 @@
   }
   to {
     transform: translateX(calc(-50% - 0.5rem));
+  }
+}
+
+@keyframes ken-burns {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.16) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes wave-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Hero statement: each word rises out of its own mask */
+.hero-word {
+  animation: hero-word 1.1s var(--ease-calm) both;
+}
+@keyframes hero-word {
+  from {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
   }
 }

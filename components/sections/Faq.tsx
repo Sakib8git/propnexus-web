@@ -17,19 +17,17 @@ export function Faq() {
   };
 
   return (
-    <section aria-labelledby="faq-title" className="bg-cloud-white pt-12 pb-24 lg:pb-32">
-      <div className="container-site grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <div className="lg:sticky lg:top-32 lg:self-start">
-          <SectionHeading heading={faqBlock} index={7} id="faq-title" />
-          <Reveal delay={0.1} className="mt-8">
-            <p className="text-midnight-ink/70">Still have a question?</p>
-            <ButtonLink href="/contact" variant="outline" arrow className="mt-4">
-              Get in touch
-            </ButtonLink>
-          </Reveal>
-        </div>
-        <Reveal delay={0.1}>
+    <section aria-labelledby="faq-title" className="pt-4 pb-24 lg:pb-32">
+      <div className="container-site max-w-5xl">
+        <SectionHeading heading={faqBlock} index={7} id="faq-title" />
+        <Reveal delay={0.1} className="mt-12 lg:mt-16">
           <Accordion items={faqs} />
+        </Reveal>
+        <Reveal delay={0.1} className="mt-10 text-center">
+          <p className="text-white/60">Still have a question?</p>
+          <ButtonLink href="/contact" variant="outline-light" arrow className="mt-4">
+            Get in touch
+          </ButtonLink>
         </Reveal>
       </div>
       <script
